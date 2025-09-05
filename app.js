@@ -10,7 +10,24 @@ function setToken(token) { localStorage.setItem('wahho_token', token); }
 function getToken() { return localStorage.getItem('wahho_token'); }
 function clearToken(){ localStorage.removeItem('wahho_token'); }
 
-document.addEventListener('DOMContentLoaded', () => {
+// Backend से data fetch करना
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("https://backend-jpve.onrender.com/api/data")
+    .then(res => res.json())
+    .then(data => {
+      console.log("Backend से Response:", data);
+
+      // Example: HTML में दिखाना
+      const output = document.getElementById("output");
+      if (output) {
+        output.innerText = data.message || JSON.stringify(data);
+      }
+    })
+    .catch(err => {
+      console.error("Error:", err);
+    });
+});
+
   loadTemplates();
   wireForms();
   showReferral();
